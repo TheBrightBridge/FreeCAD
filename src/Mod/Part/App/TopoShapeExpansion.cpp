@@ -4351,7 +4351,8 @@ TopoShape& TopoShape::makeElementLoft(
     IsRuled isRuled,
     IsClosed isClosed,
     Standard_Integer maxDegree,
-    const char* op
+    const char* op,
+    bool checkOverlap
 )
 {
     if (!op) {
@@ -4370,7 +4371,7 @@ TopoShape& TopoShape::makeElementLoft(
     int i = 0;
     Base::Vector3d center1, center2;
     for (auto& sh : profiles) {
-        if (i > 0) {
+        if (i > 0 && checkOverlap) {
             if (sh.getCenterOfGravity(center1) && profiles[i - 1].getCenterOfGravity(center2)
                 && center1.IsEqual(center2, Precision::Confusion())) {
                 FC_THROWM(

@@ -168,7 +168,7 @@ void LoftWidget::findShapes()
 
 bool LoftWidget::accept()
 {
-    QString list, solid, ruled, closed;
+    QString list, solid, ruled, closed, checkOverlap;
     if (d->ui.checkSolid->isChecked()) {
         solid = QStringLiteral("True");
     }
@@ -188,6 +188,13 @@ bool LoftWidget::accept()
     }
     else {
         closed = QStringLiteral("False");
+    }
+
+    if (d->ui.checkCheckOverlap->isChecked()) {
+        checkOverlap = QStringLiteral("True");
+    }
+    else {
+        checkOverlap = QStringLiteral("False");
     }
 
     QTextStream str(&list);
@@ -210,13 +217,14 @@ bool LoftWidget::accept()
     try {
         QString cmd;
         cmd = QStringLiteral(
-                  "App.getDocument('%5').addObject('Part::Loft','Loft')\n"
-                  "App.getDocument('%5').ActiveObject.Sections=[%1]\n"
-                  "App.getDocument('%5').ActiveObject.Solid=%2\n"
-                  "App.getDocument('%5').ActiveObject.Ruled=%3\n"
-                  "App.getDocument('%5').ActiveObject.Closed=%4\n"
+                  "App.getDocument('%6').addObject('Part::Loft','Loft')\n"
+                  "App.getDocument('%6').ActiveObject.Sections=[%1]\n"
+                  "App.getDocument('%6').ActiveObject.Solid=%2\n"
+                  "App.getDocument('%6').ActiveObject.Ruled=%3\n"
+                  "App.getDocument('%6').ActiveObject.Closed=%4\n"
+                  "App.getDocument('%6').ActiveObject.CheckOverlap=%5\n"
         )
-                  .arg(list, solid, ruled, closed, QString::fromLatin1(d->document.c_str()));
+                  .arg(list, solid, ruled, closed, checkOverlap, QString::fromLatin1(d->document.c_str()));
 
         Gui::Document* doc = Gui::Application::Instance->getDocument(d->document.c_str());
         if (!doc) {

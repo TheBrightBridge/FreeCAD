@@ -46,6 +46,7 @@ Loft::Loft()
     Sections.setValue(nullptr);
     ADD_PROPERTY_TYPE(Ruled, (false), "Loft", App::Prop_None, "Create ruled surface");
     ADD_PROPERTY_TYPE(Closed, (false), "Loft", App::Prop_None, "Close Last to First Profile");
+    ADD_PROPERTY_TYPE(CheckOverlap, (true), "Loft", App::Prop_None, "Check for overlapping perimeters (disable for concentric profiles)");
 }
 
 short Loft::mustExecute() const
@@ -57,6 +58,9 @@ short Loft::mustExecute() const
         return 1;
     }
     if (Closed.isTouched()) {
+        return 1;
+    }
+    if (CheckOverlap.isTouched()) {
         return 1;
     }
 
@@ -225,7 +229,10 @@ App::DocumentObjectExecReturn* Loft::execute()
                 sectionWires,
                 Part::IsSolid::notSolid,
                 Ruled.getValue() ? Part::IsRuled::ruled : Part::IsRuled::notRuled,
-                closed ? Part::IsClosed::closed : Part::IsClosed::notClosed
+                closed ? Part::IsClosed::closed : Part::IsClosed::notClosed,
+                5,
+                nullptr,
+                CheckOverlap.getValue()
             ));
         }
 

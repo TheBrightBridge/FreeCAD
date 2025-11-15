@@ -64,6 +64,8 @@ TaskLoftParameters::TaskLoftParameters(ViewProviderLoft* LoftView, bool /*newObj
             this, &TaskLoftParameters::onRuled);
     connect(ui->checkBoxClosed, &QCheckBox::toggled,
             this, &TaskLoftParameters::onClosed);
+    connect(ui->checkBoxCheckOverlap, &QCheckBox::toggled,
+            this, &TaskLoftParameters::onCheckOverlap);
     connect(ui->checkBoxUpdateView, &QCheckBox::toggled,
             this, &TaskLoftParameters::onUpdateView);
     // clang-format on
@@ -118,6 +120,7 @@ TaskLoftParameters::TaskLoftParameters(ViewProviderLoft* LoftView, bool /*newObj
     // get options
     ui->checkBoxRuled->setChecked(loft->Ruled.getValue());
     ui->checkBoxClosed->setChecked(loft->Closed.getValue());
+    ui->checkBoxCheckOverlap->setChecked(loft->CheckOverlap.getValue());
 
     // activate and de-activate dialog elements as appropriate
     for (QWidget* child : childs) {
@@ -333,6 +336,14 @@ void TaskLoftParameters::onRuled(bool val)
 {
     if (auto loft = getObject<PartDesign::Loft>()) {
         loft->Ruled.setValue(val);
+        recomputeFeature();
+    }
+}
+
+void TaskLoftParameters::onCheckOverlap(bool val)
+{
+    if (auto loft = getObject<PartDesign::Loft>()) {
+        loft->CheckOverlap.setValue(val);
         recomputeFeature();
     }
 }

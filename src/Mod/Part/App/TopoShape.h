@@ -1820,7 +1820,8 @@ public:
         IsRuled isRuled,
         IsClosed isClosed = IsClosed::notClosed,
         Standard_Integer maxDegree = 5,
-        const char* op = nullptr
+        const char* op = nullptr,
+        bool checkOverlap = true
     );
 
     /** Make a ruled surface

@@ -81,6 +81,7 @@ public:
     App::PropertyBool Closed;
     App::PropertyBool Linearize;
     App::PropertyIntegerConstraint MaxDegree;
+    App::PropertyBool CheckOverlap;
 
     /** @name methods override feature */
     //@{

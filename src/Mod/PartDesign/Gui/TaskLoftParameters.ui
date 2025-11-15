@@ -29,6 +29,19 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="checkBoxCheckOverlap">
+     <property name="text">
+      <string>Check overlap</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+     <property name="toolTip">
+      <string>Check for overlapping perimeters. Disable for concentric profiles.</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="groupprofile">
      <property name="title">
       <string>Profile</string>
@@ -129,6 +142,7 @@
  <tabstops>
   <tabstop>checkBoxRuled</tabstop>
   <tabstop>checkBoxClosed</tabstop>
+  <tabstop>checkBoxCheckOverlap</tabstop>
   <tabstop>buttonProfileBase</tabstop>
   <tabstop>profileBaseEdit</tabstop>
   <tabstop>buttonRefAdd</tabstop>

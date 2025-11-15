@@ -39,6 +39,7 @@ public:
     App::PropertyLinkSubList Sections;
     App::PropertyBool Ruled;
     App::PropertyBool Closed;
+    App::PropertyBool CheckOverlap;
 
     /** @name methods override feature */
     //@{

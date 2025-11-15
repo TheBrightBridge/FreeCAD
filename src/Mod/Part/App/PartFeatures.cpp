@@ -191,6 +191,7 @@ Loft::Loft()
         App::Prop_None,
         "Linearize the result shape by simplifying linear edge and planar face into line and plane"
     );
+    ADD_PROPERTY_TYPE(CheckOverlap, (true), "Loft", App::Prop_None, "Check for overlapping perimeters (disable for concentric profiles)");
     MaxDegree.setConstraints(&Degrees);
 }
 
@@ -209,6 +210,9 @@ short Loft::mustExecute() const
         return 1;
     }
     if (MaxDegree.isTouched()) {
+        return 1;
+    }
+    if (CheckOverlap.isTouched()) {
         return 1;
     }
     return 0;
@@ -237,8 +241,9 @@ App::DocumentObjectExecReturn* Loft::execute()
         IsRuled isRuled = Ruled.getValue() ? IsRuled::ruled : IsRuled::notRuled;
         IsClosed isClosed = Closed.getValue() ? IsClosed::closed : IsClosed::notClosed;
         int degMax = MaxDegree.getValue();
+        bool checkOverlap = CheckOverlap.getValue();
         TopoShape result(0, getDocument()->getStringHasher());
-        result.makeElementLoft(shapes, isSolid, isRuled, isClosed, degMax);
+        result.makeElementLoft(shapes, isSolid, isRuled, isClosed, degMax, nullptr, checkOverlap);
         if (Linearize.getValue()) {
             result.linearize(LinearizeFace::linearizeFaces, LinearizeEdge::noEdges);
         }
